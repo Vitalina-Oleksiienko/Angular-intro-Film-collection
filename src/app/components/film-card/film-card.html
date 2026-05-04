@@ -1,0 +1,26 @@
+<article class="film-card" (click)="navigate()" role="button" tabindex="0"
+  (keydown.enter)="navigate()" [attr.aria-label]="film().title">
+  <img
+    class="poster"
+    [src]="film().posterUrl"
+    [alt]="film().title + ' posterUrl'"
+    loading="lazy"
+  />
+  <button
+    class="favorite-btn"
+    [class.active]="film().isFavorite"
+    (click)="onToggleFavorite($event)"
+    [attr.aria-label]="film().isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+    title="{{ film().isFavorite ? 'Remove from favorites' : 'Add to favorites' }}"
+  >
+    {{ film().isFavorite ? '❤️' : '🤍' }}
+  </button>
+  <div class="card-body">
+    <h3 class="title">{{ film().title }}</h3>
+    <div class="meta">
+      <span class="year">{{ film().year }}</span>
+      <span class="rating">⭐ {{ film().rating }}</span>
+    </div>
+    <span class="genre">{{ film().genre }}</span>
+  </div>
+</article>

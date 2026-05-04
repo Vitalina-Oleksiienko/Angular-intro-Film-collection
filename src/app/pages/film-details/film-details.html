@@ -1,0 +1,39 @@
+<div class="film-details">
+  <button class="back-btn" (click)="goBack()" aria-label="Back to catalog">
+    ← Back to Catalog
+  </button>
+
+  @if (film) {
+    <div class="details-layout">
+      <div class="poster-wrapper">
+        <img
+          class="poster"
+          [src]="film.posterUrl"
+          [alt]="film.title + ' posterUrl'"
+        />
+      </div>
+
+      <div class="info">
+        <h1 class="title">{{ film.title }}</h1>
+
+        <div class="tags">
+          <span class="tag genre">{{ film.genre }}</span>
+          <span class="tag year">{{ film.year }}</span>
+          <span class="tag duration">{{ film.duration | duration }}</span>
+        </div>
+
+        <div class="rating">
+          <span class="rating-value">⭐ {{ film.rating }}</span>
+          <span class="rating-label">/ 10</span>
+        </div>
+
+        <p class="description">{{ film.description }}</p>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">
+      <p>Film not found.</p>
+      <button class="back-btn" (click)="goBack()">← Return to catalog</button>
+    </div>
+  }
+</div>
